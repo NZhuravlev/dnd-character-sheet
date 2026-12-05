@@ -4,12 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Скив</title>
-    <link rel="stylesheet" href="./styles.css?v=20260718-stat-tooltips" />
+    <link rel="stylesheet" href="./styles.css?v=20261205-nik" />
   </head>
   <body>
     <div class="page-shell">
       <header class="hero">
         <div class="hero-identity">
+          <label for="character-select">Персонаж</label>
+          <select id="character-select" aria-label="Персонаж"></select>
+          <img id="hero-portrait" class="hero-portrait" alt="" hidden />
           <p class="eyebrow">UA Mystic 2017</p>
           <h1 id="hero-name">Загрузка...</h1>
           <p id="hero-subtitle" class="hero-subtitle"></p>
@@ -101,6 +104,7 @@
                 <label>Lucky <input id="lucky-input" type="number" min="0" max="3" /></label>
                 <label>Psionic Mastery <input id="mastery-input" type="number" min="0" /></label>
               </div>
+              <div id="custom-resources" class="resource-editor"></div>
             </div>
 
             <div id="spell-slots-block" class="state-block hidden">
@@ -184,6 +188,6 @@
       </section>
     </div>
 
-    <script src="./app.js?v=20260718-stat-tooltips-single"></script>
+    <script src="./app.js?v=20261205-nik"></script>
   </body>
 </html>

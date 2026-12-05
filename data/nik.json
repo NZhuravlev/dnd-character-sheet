@@ -1,0 +1,1203 @@
+{
+  "version": 1,
+  "rules": {
+    "edition": "5e-2024",
+    "classTable": "wizard-2024"
+  },
+  "identity": {
+    "id": "nik",
+    "name": "Ник",
+    "className": "Wizard",
+    "subclassName": "Evoker · огонь и контроль",
+    "level": 16,
+    "xp": 195000,
+    "background": "Sage",
+    "species": "Forsaken",
+    "portrait": "./assets/nik.png"
+  },
+  "abilities": {
+    "str": 8,
+    "dex": 14,
+    "con": 18,
+    "int": 20,
+    "wis": 10,
+    "cha": 8
+  },
+  "durability": {
+    "hitDie": 6,
+    "hpMode": "fixed"
+  },
+  "movement": {
+    "walk": 30
+  },
+  "combat": {
+    "armor": {
+      "name": "Без доспеха",
+      "equipped": false,
+      "baseArmorClass": 10
+    },
+    "psionicAbility": "int",
+    "weapons": []
+  },
+  "proficiencies": {
+    "savingThrows": [
+      "int",
+      "wis",
+      "con"
+    ],
+    "skills": [
+      "arc",
+      "his",
+      "inv",
+      "ins"
+    ],
+    "expertise": [
+      "arc"
+    ],
+    "armor": [],
+    "weapons": [
+      "simple"
+    ],
+    "tools": [
+      "Calligrapher's Supplies"
+    ],
+    "languages": [
+      "Orcish",
+      "Forsaken",
+      "Thalassian"
+    ]
+  },
+  "currency": {
+    "pp": 0,
+    "gp": 0
+  },
+  "equipment": [
+    "Магические предметы: ровно 1 Rare / 3 Uncommon / 2 Common.",
+    "- Arcane Grimoire +2 (Rare; настройка: да). Требует разрешения Tasha’s. Пока держишь: +2 к spell attacks и spell DC волшебника; Arcane Recovery восстанавливает на 1 уровень ячеек больше.",
+    "- Winged Boots (Uncommon; настройка: да). 4 заряда; Magic action и 1 заряд дают полёт 30 ft на 1 час без концентрации. На рассвете восстанавливаются 1d4 заряда.",
+    "- Cloak of Protection (Uncommon; настройка: да). +1 к КД и всем спасброскам, пока носишь плащ и настроен на него.",
+    "- Bag of Holding (Uncommon; настройка: нет). Для книги, припасов и компонентов; не совмещать с другими межпространственными хранилищами.",
+    "- Potion of Mana ×2 (Common; настройка: нет). Каждое зелье восстанавливает одну израсходованную ячейку 1-го круга. Это два обычных предмета, а не бесплатный запас.",
+    "Настройка 3/3. Grimoire +2, Winged Boots и Cloak of Protection. Для бонусов гримуар предполагается в руке; переключатель условия grimoire-held позволяет отключить его числовые бонусы, не снимая настройку.",
+    "Winged Boots. 4 заряда, Magic action и 1 заряд = полёт 30 ft на час без концентрации. На рассвете восстановить 1d4 заряда вручную, а не все 4 после каждого отдыха.",
+    "Два Potion of Mana. Каждое восстанавливает одну израсходованную ячейку 1-го круга. Уменьшить счётчик зелий и восстановить выбранную ячейку вручную; на отдыхе зелья не возвращаются.",
+    "Обычное снаряжение. Пакеты A Wizard и Sage: spellbook, два кинжала, arcane-focus quarterstaff, Scholar’s Pack, calligrapher’s supplies, книга истории, 8 листов пергамента, мантии; посох и мантия дублируются между пакетами.",
+    "Деньги пока не определены. 5000 + 1d10 × 250 GP, плюс 13 GP из стартовых пакетов. d10 ещё не брошен. Поле монет оставлено пустым (0) до броска, это не означает отсутствие стартового бюджета.",
+    "Предложенная закупка — не подтверждённая покупка. 3135 GP: статуэтка Contingency 1500 (не расходуется), пыль Forcecage 1500 (1 каст), жемчужина Identify 100, благовония Find Familiar 10 (1 каст), Component Pouch 25. После неё останется 2128–4378 GP. Пока покупки не подтверждены, наличие дорогих компонентов не предполагается."
+  ],
+  "feats": [
+    {
+      "id": "magic-initiate-wizard",
+      "name": "Magic Initiate (Wizard)",
+      "summary": "INT; Mage Hand, Minor Illusion, Shield. Shield всегда подготовлен; одно применение без ячейки за Long Rest, дальше можно за ячейки."
+    },
+    {
+      "id": "hot-streak",
+      "name": "Hot Streak",
+      "summary": "Игнорирование сопротивления огню и Ignite. Не обходит иммунитет к огню."
+    },
+    {
+      "id": "war-caster",
+      "name": "War Caster",
+      "summary": "Преимущество CON saves на концентрацию, Reactive Spell и помощь с соматическими компонентами."
+    },
+    {
+      "id": "ability-score-improvement",
+      "name": "Ability Score Improvement",
+      "summary": "INT становится 20, CON 17."
+    },
+    {
+      "id": "resilient-constitution",
+      "name": "Resilient (Constitution)",
+      "summary": "CON становится 18; владение CON saves. До таланта у Wizard его нет."
+    }
+  ],
+  "items": [
+    {
+      "id": "arcane-grimoire-2",
+      "name": "Arcane Grimoire +2",
+      "category": "Rare",
+      "requiresAttunement": true,
+      "attuned": true,
+      "equipped": true,
+      "quantity": 1,
+      "notes": [
+        "Требует разрешения Tasha’s. Пока держишь: +2 к spell attacks и spell DC волшебника; Arcane Recovery восстанавливает на 1 уровень ячеек больше."
+      ],
+      "modifiers": [
+        {
+          "target": "spell.saveDC",
+          "formula": "value + 2"
+        },
+        {
+          "target": "spell.attackBonus",
+          "formula": "value + 2"
+        }
+      ]
+    },
+    {
+      "id": "winged-boots",
+      "name": "Winged Boots",
+      "category": "Uncommon",
+      "requiresAttunement": true,
+      "attuned": true,
+      "equipped": true,
+      "quantity": 1,
+      "notes": [
+        "4 заряда; Magic action и 1 заряд дают полёт 30 ft на 1 час без концентрации. На рассвете восстанавливаются 1d4 заряда."
+      ]
+    },
+    {
+      "id": "cloak-of-protection",
+      "name": "Cloak of Protection",
+      "category": "Uncommon",
+      "requiresAttunement": true,
+      "attuned": true,
+      "equipped": true,
+      "quantity": 1,
+      "notes": [
+        "+1 к КД и всем спасброскам, пока носишь плащ и настроен на него."
+      ],
+      "modifiers": [
+        {
+          "target": "armorClass",
+          "formula": "value + 1"
+        },
+        {
+          "target": "save.all",
+          "formula": "value + 1"
+        }
+      ]
+    },
+    {
+      "id": "bag-of-holding",
+      "name": "Bag of Holding",
+      "category": "Uncommon",
+      "requiresAttunement": false,
+      "attuned": false,
+      "equipped": false,
+      "quantity": 1,
+      "notes": [
+        "Для книги, припасов и компонентов; не совмещать с другими межпространственными хранилищами."
+      ]
+    },
+    {
+      "id": "potion-of-mana",
+      "name": "Potion of Mana",
+      "category": "Common",
+      "requiresAttunement": false,
+      "attuned": false,
+      "equipped": false,
+      "quantity": 2,
+      "notes": [
+        "Каждое зелье восстанавливает одну израсходованную ячейку 1-го круга. Это два обычных предмета, а не бесплатный запас."
+      ]
+    }
+  ],
+  "classFeatures": [
+    {
+      "id": "nik-note-0",
+      "name": "Статус: черновик для ревью",
+      "kind": "passive",
+      "summary": "D&D 2024, Wizard 16 / Evoker, Forsaken, Sage. Без холодного урона. Исходная сборка сохранена: Resilient (CON) ещё не заменён. Arcane Grimoire из Tasha’s требует допуска мастера."
+    },
+    {
+      "id": "nik-note-1",
+      "name": "Point buy и повышения",
+      "kind": "passive",
+      "summary": "8/14/15/15/10/8 = 27 очков; Sage INT +2, CON +1. На 4-м Hot Streak (+1 INT), 8-м War Caster (+1 INT), 12-м ASI (+1 INT/+1 CON), 16-м Resilient (+1 CON). Итого STR 8 / DEX 14 / CON 18 / INT 20 / WIS 10 / CHA 8."
+    },
+    {
+      "id": "nik-note-2",
+      "name": "ASI (Ability Score Improvement)",
+      "kind": "passive",
+      "summary": "На выбор +2 к одной характеристике либо +1 к двум, максимум 20. Здесь +1 INT и +1 CON на 12-м уровне."
+    },
+    {
+      "id": "nik-note-3",
+      "name": "Resilient (CON)",
+      "kind": "passive",
+      "summary": "+1 CON и владение спасбросками CON. На 16-м уровне бонус мастерства +5. В этом листе владение CON уже отмечено; не добавляй +5 повторно."
+    },
+    {
+      "id": "nik-note-4",
+      "name": "War Caster 2024",
+      "kind": "passive",
+      "summary": "+1 INT уже учтён. На спасброски CON для концентрации — преимущество. На остальные CON saves преимущества от этого таланта нет. Для них действует только +10 с плащом. Reactive Spell и соматические компоненты — по тексту таланта. Преимущество для концентрации выбирай при броске вручную."
+    },
+    {
+      "id": "nik-note-5",
+      "name": "Hot Streak",
+      "kind": "passive",
+      "summary": "+1 INT уже учтён. Заклинания игнорируют сопротивление огню, но не иммунитет. Ignite поджигает цель при огненном уроне заклинания; последующий огненный урон по горящей цели усиливает горение на 1d4. Рост от отдельных лучей заранее согласовать с DM."
+    },
+    {
+      "id": "nik-note-6",
+      "name": "Magic Initiate (Wizard), Sage",
+      "kind": "passive",
+      "summary": "INT; Mage Hand, Minor Illusion, Shield. Shield всегда подготовлен и идёт сверх 21 заклинания Wizard. Один раз за Long Rest без ячейки; затем можно использовать обычные ячейки. Его нет среди 44 записей книги, это отдельное получение от таланта."
+    },
+    {
+      "id": "nik-note-8",
+      "name": "Potent Cantrip",
+      "kind": "passive",
+      "summary": "При промахе атакой заговора или успешном save цели — половина урона заговора без его дополнительных эффектов. Начиная с 16-го уровня Fire Bolt 3d10; Mind Sliver 3d6 Psychic."
+    },
+    {
+      "id": "nik-note-9",
+      "name": "Sculpt Spells",
+      "kind": "passive",
+      "summary": "Видимые выбранные существа автоматически проходят save против Evocation и получают 0 вместо половины урона; число выбранных до 1 + круг заклинания. Не считать союзников автоматически защищёнными от любого последующего урона области."
+    },
+    {
+      "id": "nik-note-10",
+      "name": "Empowered Evocation",
+      "kind": "passive",
+      "summary": "INT +5 к одному броску урона Wizard Evocation. В строке атаки Fire Bolt этот +5 уже включён в формулу. Остальные заклинания не получают +5 к каждому отдельному броску урона."
+    },
+    {
+      "id": "nik-note-11",
+      "name": "Overchannel",
+      "kind": "passive",
+      "summary": "Максимум урона заклинания, применённого с ячейкой 1–5, на ходу применения. Первый раз до Long Rest безопасен. За следующий — 2d12 Necrotic за круг ячейки, потом число d12 растёт на 1 при каждом повторе; этот урон обходит иммунитет и сопротивление. Счётчик использований нужно повышать вручную, а не считать одним зарядом, запрещающим повтор."
+    },
+    {
+      "id": "nik-note-13",
+      "name": "Arcane Recovery",
+      "kind": "passive",
+      "summary": "После Short Rest раз за Long Rest: вернуть ячейки общей суммой кругов до 8; с настроенным Grimoire — до 9. Ячейки 6+ не восстанавливает. Счётчик ниже отмечает доступность; какие ячейки восстановлены — выбирай вручную."
+    },
+    {
+      "id": "nik-note-15",
+      "name": "Memorize Spell",
+      "kind": "passive",
+      "summary": "По окончании Short Rest можно заменить одно подготовленное Wizard-заклинание другим из книги. На Long Rest можно заново выбрать весь список."
+    },
+    {
+      "id": "nik-note-16",
+      "name": "Scholar",
+      "kind": "passive",
+      "summary": "Экспертиза Arcana уже отмечена: итог +15. History +10, Investigation +10, Insight +5."
+    },
+    {
+      "id": "nik-note-17",
+      "name": "Forsaken",
+      "kind": "passive",
+      "summary": "Тип Undead, Medium, ходьба 30 ft, Darkvision 60 ft. Resistance: Necrotic. Преимущество на saves от Charmed/Frightened, без иммунитета к этим состояниям. Общего иммунитета к яду, Exhaustion или критам нет."
+    },
+    {
+      "id": "nik-note-18",
+      "name": "Everlasting",
+      "kind": "passive",
+      "summary": "Не нужно спать, магия не усыпляет. Long Rest за 4 часа неподвижного сознательного покоя. Exhaustion не возникает от голода, обезвоживания и удушья; остальные причины сохраняются."
+    },
+    {
+      "id": "nik-note-19",
+      "name": "Touch of the Grave",
+      "kind": "passive",
+      "summary": "Раз за Long Rest при нанесении урона можно добавить 5d4 Necrotic одной цели и восстановить HP на фактически нанесённый добавочный урон. Учитывать сопротивление/иммунитет цели."
+    },
+    {
+      "id": "nik-note-21",
+      "name": "Подготовка",
+      "kind": "passive",
+      "summary": "21 обычное подготовленное Wizard-заклинание + отдельный Shield от Sage. Пять заговоров Wizard + два Magic Initiate. В книге 44 заклинания: 36 от уровней Wizard и 8 от Evocation Savant."
+    },
+    {
+      "id": "nik-note-22",
+      "name": "Концентрация",
+      "kind": "passive",
+      "summary": "Одновременно только одно заклинание с концентрацией: Web, Haste, Slow, Wall of Fire, Hold Monster, Wall of Force, Globe, Forcecage или Maze. Combustion и Mirror Image концентрации не требуют."
+    },
+    {
+      "id": "nik-note-23",
+      "name": "Реакция и ячейки",
+      "kind": "passive",
+      "summary": "Shield, Counterspell и Feather Fall конкурируют за реакцию. В один ход на заклинания можно потратить только одну ячейку; например, Misty Step и Fireball за ячейки в один ход нельзя."
+    },
+    {
+      "id": "nik-note-24",
+      "name": "Hold Monster 2024",
+      "kind": "passive",
+      "summary": "Может действовать на Undead; иммунитет к Paralyzed и Legendary Resistance остаются значимыми. Hold Person исключён."
+    },
+    {
+      "id": "nik-note-25",
+      "name": "Combustion — WoW, круг 6, Evocation",
+      "kind": "passive",
+      "summary": "Action; Self; V,S; 1 минута; без концентрации. Иммунитет к огню и преимущество на spell attack rolls. В конце каждого хода Ника выбранные существа в 5-foot Emanation получают 3d8 Fire. Свет: Bright 20 ft и ещё Dim 10 ft."
+    },
+    {
+      "id": "nik-note-26",
+      "name": "Mind Sliver — PHB 2024",
+      "kind": "passive",
+      "summary": "Enchantment cantrip; Action; 60 ft; V; 1 round. INT save: при провале 3d6 Psychic на 16-м уровне и −1d4 к следующему save цели до конца следующего хода Ника."
+    },
+    {
+      "id": "nik-note-27",
+      "name": "Резервные заклинания",
+      "kind": "passive",
+      "summary": "Heroes’ Feast разрешён Wizard дополнением WoW; чаша 1000 GP расходуется. Fire Shield использовать только тёплый: сопротивление Cold, ответный урон Fire. Forcecage 2024 требует концентрации и расходует 1500 GP. Maze: выход через Study, INT (Investigation), фиксированная Сл 20."
+    },
+    {
+      "id": "nik-note-28",
+      "name": "Источники",
+      "kind": "passive",
+      "summary": "PHB/DMG 2024; WoW — Playing a Mage / Mage Feats / Mage Spells / Forsaken Traits / Potion of Mana. Arcane Grimoire — Tasha’s Cauldron of Everything. "
+    },
+    {
+      "id": "nik-note-29",
+      "name": "Magic Missile [1]",
+      "kind": "passive",
+      "summary": "Action; 120 ft; Instant; концентрация: нет. Силовой урон без броска атаки. Shield полностью блокирует стрелы."
+    },
+    {
+      "id": "nik-note-30",
+      "name": "Mage Armor [1]",
+      "kind": "passive",
+      "summary": "Action; Touch; 8 h; концентрация: нет. КД 15; с Cloak of Protection 16. Нужен до боя."
+    },
+    {
+      "id": "nik-note-31",
+      "name": "Feather Fall [1]",
+      "kind": "passive",
+      "summary": "Reaction; 60 ft; 1 min; концентрация: нет. Страховка падения для себя и до четырёх других существ."
+    },
+    {
+      "id": "nik-note-32",
+      "name": "Misty Step [2]",
+      "kind": "passive",
+      "summary": "Bonus Action; Self; Instant; концентрация: нет. Телепортация на 30 ft в видимую свободную точку."
+    },
+    {
+      "id": "nik-note-33",
+      "name": "Scorching Ray [2]",
+      "kind": "passive",
+      "summary": "Action; 120 ft; Instant; концентрация: нет. Три атаки по 2d6 огня; ещё один луч за круг ячейки выше 2-го."
+    },
+    {
+      "id": "nik-note-34",
+      "name": "Mirror Image [2]",
+      "kind": "passive",
+      "summary": "Action; Self; 1 min; концентрация: нет. Защитные иллюзии без концентрации: можно удерживать контроль."
+    },
+    {
+      "id": "nik-note-35",
+      "name": "Web [2]",
+      "kind": "passive",
+      "summary": "Action; 60 ft; 1 h; концентрация: да. Restrained через DEX; нужна опора. Огонь сжигает паутину."
+    },
+    {
+      "id": "nik-note-36",
+      "name": "Counterspell [3]",
+      "kind": "passive",
+      "summary": "Reaction; 60 ft; Instant; концентрация: нет. В 2024 цель делает CON save против твоей Сл. Только на заклинание с компонентами."
+    },
+    {
+      "id": "nik-note-37",
+      "name": "Dispel Magic [3]",
+      "kind": "passive",
+      "summary": "Action; 120 ft; Instant; концентрация: нет. Снимает заклинания; не отменяет любую магическую способность монстра."
+    },
+    {
+      "id": "nik-note-38",
+      "name": "Fireball [3]",
+      "kind": "passive",
+      "summary": "Action; 150 ft; Instant; концентрация: нет. 8d6 огня, DEX save; основное площадное заклинание."
+    },
+    {
+      "id": "nik-note-39",
+      "name": "Haste [3]",
+      "kind": "passive",
+      "summary": "Action; 30 ft; 1 min; концентрация: да. Скорость ×2, КД +2, преимущество DEX saves. Дополнительное действие не даёт кастовать."
+    },
+    {
+      "id": "nik-note-40",
+      "name": "Slow [3]",
+      "kind": "passive",
+      "summary": "Action; 120 ft; 1 min; концентрация: да. До шести выбранных целей, WIS save; полезен без зависимости от Charmed."
+    },
+    {
+      "id": "nik-note-41",
+      "name": "Dimension Door [4]",
+      "kind": "passive",
+      "summary": "Action; 500 ft; Instant; концентрация: нет. Эвакуация себя и одного согласного существа; проверь точку прибытия."
+    },
+    {
+      "id": "nik-note-42",
+      "name": "Wall of Fire [4]",
+      "kind": "passive",
+      "summary": "Action; 120 ft; 1 min; концентрация: да. Огненная граница для разделения поля боя; учитывай союзников."
+    },
+    {
+      "id": "nik-note-43",
+      "name": "Hold Monster [5]",
+      "kind": "passive",
+      "summary": "Action; 90 ft; 1 min; концентрация: да. WIS save, Paralyzed. В 2024 действует на Undead; иммунитет к параличу остаётся."
+    },
+    {
+      "id": "nik-note-44",
+      "name": "Wall of Force [5]",
+      "kind": "passive",
+      "summary": "Action; 120 ft; 10 min; концентрация: да. Разделяет бой без начального save. Размер, геометрия и телепортация важны."
+    },
+    {
+      "id": "nik-note-45",
+      "name": "Globe of Invulnerability [6]",
+      "kind": "passive",
+      "summary": "Action; Self / 10 ft; 1 min; концентрация: да. Неподвижный купол против внешних заклинаний 5-го круга и ниже; не против всех атак."
+    },
+    {
+      "id": "nik-note-46",
+      "name": "Teleport [7]",
+      "kind": "passive",
+      "summary": "Action; 10 ft; Instant; концентрация: нет. Групповая эвакуация. Точность зависит от знакомства с местом назначения."
+    },
+    {
+      "id": "nik-note-47",
+      "name": "Forcecage [7]",
+      "kind": "passive",
+      "summary": "Action; 100 ft; 1 h; концентрация: да. Без начального save; расходует рубиновую пыль за 1500 GP. В 2024 нужна концентрация."
+    },
+    {
+      "id": "nik-note-48",
+      "name": "Maze [8]",
+      "kind": "passive",
+      "summary": "Action; 60 ft; 10 min; концентрация: да. Без начального save; выход через Study: INT (Investigation), фиксированная Сл 20."
+    },
+    {
+      "id": "shield-free",
+      "name": "Shield от Sage (без ячейки)",
+      "kind": "reaction",
+      "resourceId": "shield-free",
+      "effectPresetId": "shield",
+      "duration": "1 раунд",
+      "summary": "Одно бесплатное применение Shield за Long Rest, без расхода ячейки. Остальные применения доступны обычной реакцией Shield.",
+      "source": "Magic Initiate (Sage)"
+    },
+    {
+      "id": "arcane-recovery",
+      "name": "Arcane Recovery",
+      "kind": "special",
+      "resourceId": "arcane-recovery",
+      "summary": "После Short Rest раз за Long Rest вернуть до 9 суммарных кругов ячеек с гримуаром, без ячеек 6+. Использование отметится счётчиком; нужные ячейки восстановить кнопками + вручную."
+    },
+    {
+      "id": "touch-of-grave",
+      "name": "Touch of the Grave",
+      "kind": "special",
+      "resourceId": "touch-of-grave",
+      "summary": "При нанесении урона добавить 5d4 Necrotic одной цели и восстановить HP на фактически нанесённый добавочный урон; раз за Long Rest. HP изменять вручную.",
+      "source": "Forsaken"
+    },
+    {
+      "id": "winged-boots-use",
+      "name": "Winged Boots: начать полёт",
+      "kind": "action",
+      "resourceId": "winged-boots-charges",
+      "effectPresetId": "winged-boots-flight",
+      "duration": "1 час",
+      "summary": "Magic action, 1 заряд: полёт 30 ft на час без концентрации. Удалить эффект по истечении часа. На рассвете вернуть 1d4 заряда вручную.",
+      "source": "Предмет"
+    },
+    {
+      "id": "mana-potion-use",
+      "name": "Выпить Potion of Mana",
+      "kind": "bonus",
+      "resourceId": "mana-potions",
+      "summary": "Восстановить одну израсходованную ячейку 1 круга кнопкой +. Зелье будет списано со счётчика; на отдыхе не возвращается.",
+      "source": "Предмет"
+    },
+    {
+      "id": "nik-history",
+      "name": "История Ника",
+      "kind": "passive",
+      "summary": "При жизни Ник был человеком из Лордерона: учёным магом, изучавшим огонь и способы сдерживать противника. Во время Третьей войны, когда Плеть разоряла королевство, он погиб, защищая живых. Его подняли как слугу Плети; вместе с памятью сохранились и навыки волшебника. Когда власть Короля-Лича ослабла, Ник обрёл свободу воли и присоединился к Отрёкшимся. Теперь он идёт в Нордскол, чтобы остановить того, кто однажды сделал его оружием. Он предпочитает держать врага на расстоянии, рассекать бой стенами магии и лишь затем обращать угрозу в пепел."
+    }
+  ],
+  "disciplines": [],
+  "talents": [],
+  "spells": [
+    {
+      "id": "magic-missile",
+      "name": "Magic Missile",
+      "level": 1,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "120 ft",
+      "duration": "Мгновенно",
+      "summary": "Силовой урон без броска атаки. Shield полностью блокирует стрелы."
+    },
+    {
+      "id": "mage-armor",
+      "name": "Mage Armor",
+      "level": 1,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "Touch",
+      "duration": "8 часов",
+      "summary": "КД 15; с Cloak of Protection 16. Нужен до боя."
+    },
+    {
+      "id": "feather-fall",
+      "name": "Feather Fall",
+      "level": 1,
+      "prepared": true,
+      "castingTime": "reaction",
+      "range": "60 ft",
+      "duration": "1 минут",
+      "summary": "Страховка падения для себя и до четырёх других существ."
+    },
+    {
+      "id": "detect-magic",
+      "name": "Detect Magic",
+      "level": 1,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "find-familiar",
+      "name": "Find Familiar",
+      "level": 1,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "grease",
+      "name": "Grease",
+      "level": 1,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "alarm",
+      "name": "Alarm",
+      "level": 1,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "identify",
+      "name": "Identify",
+      "level": 1,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "misty-step",
+      "name": "Misty Step",
+      "level": 2,
+      "prepared": true,
+      "castingTime": "bonus",
+      "range": "Self",
+      "duration": "Мгновенно",
+      "summary": "Телепортация на 30 ft в видимую свободную точку."
+    },
+    {
+      "id": "invisibility",
+      "name": "Invisibility",
+      "level": 2,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "burning-hands",
+      "name": "Burning Hands",
+      "level": 1,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "scorching-ray",
+      "name": "Scorching Ray",
+      "level": 2,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "120 ft",
+      "duration": "Мгновенно",
+      "summary": "Три атаки по 2d6 огня; ещё один луч за круг ячейки выше 2-го."
+    },
+    {
+      "id": "web",
+      "name": "Web",
+      "level": 2,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "60 ft",
+      "duration": "Концентрация, до 1 часов",
+      "summary": "Restrained через DEX; нужна опора. Огонь сжигает паутину."
+    },
+    {
+      "id": "mirror-image",
+      "name": "Mirror Image",
+      "level": 2,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "Self",
+      "duration": "1 минут",
+      "summary": "Защитные иллюзии без концентрации: можно удерживать контроль."
+    },
+    {
+      "id": "counterspell",
+      "name": "Counterspell",
+      "level": 3,
+      "prepared": true,
+      "castingTime": "reaction",
+      "range": "60 ft",
+      "duration": "Мгновенно",
+      "summary": "В 2024 цель делает CON save против твоей Сл. Только на заклинание с компонентами."
+    },
+    {
+      "id": "haste",
+      "name": "Haste",
+      "level": 3,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "30 ft",
+      "duration": "Концентрация, до 1 минут",
+      "summary": "Скорость ×2, КД +2, преимущество DEX saves. Дополнительное действие не даёт кастовать."
+    },
+    {
+      "id": "fireball",
+      "name": "Fireball",
+      "level": 3,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "150 ft",
+      "duration": "Мгновенно",
+      "summary": "8d6 огня, DEX save; основное площадное заклинание."
+    },
+    {
+      "id": "dispel-magic",
+      "name": "Dispel Magic",
+      "level": 3,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "120 ft",
+      "duration": "Мгновенно",
+      "summary": "Снимает заклинания; не отменяет любую магическую способность монстра."
+    },
+    {
+      "id": "slow",
+      "name": "Slow",
+      "level": 3,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "120 ft",
+      "duration": "Концентрация, до 1 минут",
+      "summary": "До шести выбранных целей, WIS save; полезен без зависимости от Charmed."
+    },
+    {
+      "id": "dimension-door",
+      "name": "Dimension Door",
+      "level": 4,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "500 ft",
+      "duration": "Мгновенно",
+      "summary": "Эвакуация себя и одного согласного существа; проверь точку прибытия."
+    },
+    {
+      "id": "polymorph",
+      "name": "Polymorph",
+      "level": 4,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "wall-of-fire",
+      "name": "Wall of Fire",
+      "level": 4,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "120 ft",
+      "duration": "Концентрация, до 1 минут",
+      "summary": "Огненная граница для разделения поля боя; учитывай союзников."
+    },
+    {
+      "id": "banishment",
+      "name": "Banishment",
+      "level": 4,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "fire-shield",
+      "name": "Fire Shield",
+      "level": 4,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "hold-monster",
+      "name": "Hold Monster",
+      "level": 5,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "90 ft",
+      "duration": "Концентрация, до 1 минут",
+      "summary": "WIS save, Paralyzed. В 2024 действует на Undead; иммунитет к параличу остаётся."
+    },
+    {
+      "id": "telekinesis",
+      "name": "Telekinesis",
+      "level": 5,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "wall-of-force",
+      "name": "Wall of Force",
+      "level": 5,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "120 ft",
+      "duration": "Концентрация, до 10 минут",
+      "summary": "Разделяет бой без начального save. Размер, геометрия и телепортация важны."
+    },
+    {
+      "id": "rary-s-telepathic-bond",
+      "name": "Rary's Telepathic Bond",
+      "level": 5,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "leomund-s-tiny-hut",
+      "name": "Leomund's Tiny Hut",
+      "level": 3,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "globe-of-invulnerability",
+      "name": "Globe of Invulnerability",
+      "level": 6,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "Self / 10 ft",
+      "duration": "Концентрация, до 1 минут",
+      "summary": "Неподвижный купол против внешних заклинаний 5-го круга и ниже; не против всех атак."
+    },
+    {
+      "id": "contingency",
+      "name": "Contingency",
+      "level": 6,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "combustion",
+      "name": "Combustion",
+      "level": 6,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "Self",
+      "duration": "1 минут",
+      "summary": "Иммунитет к огню, преимущество spell attacks, 3d8 огня выбранным целям рядом в конце хода."
+    },
+    {
+      "id": "mass-suggestion",
+      "name": "Mass Suggestion",
+      "level": 6,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "heroes-feast",
+      "name": "Heroes' Feast",
+      "level": 6,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "teleport",
+      "name": "Teleport",
+      "level": 7,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "10 ft",
+      "duration": "Мгновенно",
+      "summary": "Групповая эвакуация. Точность зависит от знакомства с местом назначения."
+    },
+    {
+      "id": "forcecage",
+      "name": "Forcecage",
+      "level": 7,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "100 ft",
+      "duration": "Концентрация, до 1 часов",
+      "summary": "Без начального save; расходует рубиновую пыль за 1500 GP. В 2024 нужна концентрация."
+    },
+    {
+      "id": "delayed-blast-fireball",
+      "name": "Delayed Blast Fireball",
+      "level": 7,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "true-seeing",
+      "name": "True Seeing",
+      "level": 6,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "disintegrate",
+      "name": "Disintegrate",
+      "level": 6,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "maze",
+      "name": "Maze",
+      "level": 8,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "60 ft",
+      "duration": "Концентрация, до 10 минут",
+      "summary": "Без начального save; выход через Study: INT (Investigation), фиксированная Сл 20."
+    },
+    {
+      "id": "mind-blank",
+      "name": "Mind Blank",
+      "level": 8,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "sunburst",
+      "name": "Sunburst",
+      "level": 8,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "greater-invisibility",
+      "name": "Greater Invisibility",
+      "level": 4,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "arcane-eye",
+      "name": "Arcane Eye",
+      "level": 4,
+      "prepared": false,
+      "castingTime": "action",
+      "range": "См. книгу",
+      "duration": "См. книгу",
+      "summary": "Записано в книге, сейчас не подготовлено. Можно подготовить после отдыха; доступность и компоненты — по правилам 2024."
+    },
+    {
+      "id": "shield",
+      "name": "Shield",
+      "level": 1,
+      "prepared": true,
+      "castingTime": "reaction",
+      "range": "Self",
+      "duration": "1 раунд",
+      "summary": "Реакция на попадание или Magic Missile. КД +5 до начала следующего хода; блокирует Magic Missile. Бесплатное применение от Sage — отдельная реакция в списке."
+    },
+    {
+      "id": "fire-bolt",
+      "name": "Fire Bolt",
+      "level": 0,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "120 ft",
+      "duration": "Мгновенно",
+      "summary": "На 16-м уровне 3d10 огня; Empowered Evocation добавляет INT к одному броску урона."
+    },
+    {
+      "id": "mind-sliver",
+      "name": "Mind Sliver",
+      "level": 0,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "60 ft",
+      "duration": "1 раунд",
+      "summary": "INT save; 3d6 Psychic и −1d4 к следующему save до конца твоего следующего хода при провале."
+    },
+    {
+      "id": "prestidigitation",
+      "name": "Prestidigitation",
+      "level": 0,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "10 ft",
+      "duration": "до 1 часа",
+      "summary": "Мелкие магические эффекты и быт."
+    },
+    {
+      "id": "message",
+      "name": "Message",
+      "level": 0,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "120 ft",
+      "duration": "1 раунд",
+      "summary": "Тихая связь с одной целью."
+    },
+    {
+      "id": "mending",
+      "name": "Mending",
+      "level": 0,
+      "prepared": true,
+      "castingTime": "special",
+      "range": "Touch",
+      "duration": "Мгновенно; каст 1 минута",
+      "summary": "Ремонт небольших повреждений предметов; не лечение нежити."
+    },
+    {
+      "id": "mage-hand",
+      "name": "Mage Hand",
+      "level": 0,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "30 ft",
+      "duration": "1 минута",
+      "summary": "Дистанционные манипуляции предметами."
+    },
+    {
+      "id": "minor-illusion",
+      "name": "Minor Illusion",
+      "level": 0,
+      "prepared": true,
+      "castingTime": "action",
+      "range": "30 ft",
+      "duration": "1 минута",
+      "summary": "Звук или неподвижное изображение предмета; применение обсуждается по ситуации."
+    }
+  ],
+  "spellSlots": {
+    "1": 4,
+    "2": 3,
+    "3": 3,
+    "4": 3,
+    "5": 2,
+    "6": 1,
+    "7": 1,
+    "8": 1
+  },
+  "resources": [
+    {
+      "id": "shield-free",
+      "name": "Shield от Sage: бесплатный каст",
+      "max": 1,
+      "longRest": true
+    },
+    {
+      "id": "arcane-recovery",
+      "name": "Arcane Recovery доступно",
+      "max": 1,
+      "longRest": true
+    },
+    {
+      "id": "touch-of-grave",
+      "name": "Touch of the Grave доступно",
+      "max": 1,
+      "longRest": true
+    },
+    {
+      "id": "overchannel-uses",
+      "name": "Overchannel: использовано до Long Rest",
+      "max": 99,
+      "longRest": true,
+      "resetValue": 0
+    },
+    {
+      "id": "winged-boots-charges",
+      "name": "Winged Boots: заряды",
+      "max": 4,
+      "longRest": false
+    },
+    {
+      "id": "mana-potions",
+      "name": "Potion of Mana: осталось",
+      "max": 2,
+      "longRest": false
+    }
+  ],
+  "effectPresets": [
+    {
+      "id": "mage-armor",
+      "name": "Mage Armor",
+      "source": "Заклинание",
+      "duration": "8 часов",
+      "modifiers": [
+        {
+          "target": "armorClass",
+          "formula": "value + 3"
+        }
+      ],
+      "notes": [
+        "КД 13 + DEX без доспехов, плюс плащ. Удалить после окончания эффекта."
+      ]
+    },
+    {
+      "id": "shield",
+      "name": "Shield",
+      "source": "Заклинание",
+      "duration": "1 раунд",
+      "modifiers": [
+        {
+          "target": "armorClass",
+          "formula": "value + 5"
+        }
+      ],
+      "notes": [
+        "Удалить в начале следующего хода."
+      ]
+    },
+    {
+      "id": "haste-self",
+      "name": "Haste на Нике",
+      "source": "Заклинание",
+      "duration": "Концентрация, до 1 минуты",
+      "modifiers": [
+        {
+          "target": "armorClass",
+          "formula": "value + 2"
+        },
+        {
+          "target": "speed.walk",
+          "formula": "value * 2"
+        }
+      ],
+      "notes": [
+        "Включать только если Ник — цель. Haste на союзнике меняет только концентрацию. Конец Haste: Incapacitated и скорость 0 до конца следующего хода цели."
+      ]
+    },
+    {
+      "id": "combustion",
+      "name": "Combustion",
+      "source": "WoW-заклинание",
+      "duration": "1 минута",
+      "notes": [
+        "Иммунитет Fire; преимущество spell attacks; 3d8 Fire выбранным целям в 5 ft в конце хода. Без концентрации."
+      ]
+    },
+    {
+      "id": "winged-boots-flight",
+      "name": "Полёт Winged Boots",
+      "source": "Предмет",
+      "duration": "1 час",
+      "modifiers": [
+        {
+          "target": "speed.fly",
+          "formula": "30"
+        }
+      ],
+      "notes": [
+        "Без концентрации. Эффект удалить после окончания часа."
+      ]
+    }
+  ],
+  "stateDefaults": {
+    "hpCurrent": 130,
+    "tempHp": 0,
+    "maxHpAdjustment": 0,
+    "psiPointsCurrent": 0,
+    "spellSlotsCurrent": {
+      "1": 4,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2,
+      "6": 1,
+      "7": 1,
+      "8": 1
+    },
+    "hitDiceCurrent": 16,
+    "luckyPointsCurrent": 0,
+    "psionicMasteryUsesCurrent": 0,
+    "conditions": [],
+    "concentration": {
+      "active": false,
+      "name": ""
+    },
+    "psionicFocusId": null,
+    "activeEffectIds": [
+      "mage-armor"
+    ],
+    "resourcesCurrent": {
+      "shield-free": 1,
+      "arcane-recovery": 1,
+      "touch-of-grave": 1,
+      "overchannel-uses": 0,
+      "winged-boots-charges": 4,
+      "mana-potions": 2
+    },
+    "notes": "D&D 2024. Гримуар +2 предполагается в руке, Mage Armor активен: КД 16. Допуск Tasha’s согласовать с DM. Деньги: 5000 + 1d10 × 250 GP, плюс 13 GP; бросок и закупки компонентов пока не определены. Щит, полёт, длительности и остатки горения отслеживать вручную."
+  }
+}

@@ -1,5 +1,12 @@
-const CHARACTER_URL = "./data/character.json?v=20260718-stat-tooltips";
-const STORAGE_KEY = "student-prizmari-combat-state-v1";
+const CHARACTERS = {
+  "student-prizmari": { name: "Скив · Mystic 15", file: "character.json" },
+  "nik": { name: "Ник · Wizard 16", file: "nik.json" }
+};
+const requestedCharacter = new URLSearchParams(window.location.search).get("character");
+const CHARACTER_ID = Object.hasOwn(CHARACTERS, requestedCharacter) ? requestedCharacter : "student-prizmari";
+const CHARACTER_URL = `./data/${CHARACTERS[CHARACTER_ID].file}?v=20261205-nik`;
+const STORAGE_KEY = `${CHARACTER_ID}-combat-state-v1`;
+const isWizard = (data) => data.rules.classTable === "wizard-2024";
 const ARCANE_DABBLER_SLOT_COSTS = {
   1: 2,
   2: 3,
@@ -92,6 +99,14 @@ async function main() {
   runtimeState = loadState(characterData);
   render();
   wireUi();
+  const selector = document.querySelector("#character-select");
+  selector.innerHTML = Object.entries(CHARACTERS).map(([id, entry]) => `<option value="${id}">${entry.name}</option>`).join("");
+  selector.value = CHARACTER_ID;
+  selector.addEventListener("change", () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("character", selector.value);
+    window.location.href = url.href;
+  });
 }
 
 async function loadCharacter() {
@@ -117,6 +132,7 @@ function loadState(data) {
       ...defaults,
       ...parsed,
       concentration: { ...defaults.concentration, ...(parsed.concentration ?? {}) },
+      resourcesCurrent: { ...defaults.resourcesCurrent, ...(parsed.resourcesCurrent ?? {}) },
       spellSlotsCurrent: { ...defaults.spellSlotsCurrent, ...(parsed.spellSlotsCurrent ?? {}) }
     };
   } catch {
@@ -152,7 +168,7 @@ window.__createSpellSlot = (level) => createSpellSlot(level);
 window.__spendSpellSlot = (level) => spendSpellSlot(level);
 
 function deriveCharacter(data, state) {
-  const progression = MYSTIC_PROGRESS[data.identity.level];
+  const progression = isWizard(data) ? { psiPoints: 0, psiLimit: 0, psionicMasteryUses: 0 } : MYSTIC_PROGRESS[data.identity.level];
   const proficiencyBonus = Math.floor((data.identity.level - 1) / 4) + 2;
   const abilities = deriveAbilities(data);
   const hpMax = deriveHitPoints(data, abilities);
@@ -188,6 +204,7 @@ function deriveCharacter(data, state) {
   };
 
   applyStaticModifiers(derived, data.feats);
+  applyStaticModifiers(derived, data.items.filter((item) => item.equipped && (!item.requiresAttunement || item.attuned)));
   applyActiveEffects(derived, data.effectPresets, state.activeEffectIds);
 
   return derived;
@@ -286,6 +303,9 @@ function deriveWeapons(data, abilities, proficiencyBonus) {
 }
 
 function deriveSpellSlots(data, state) {
+  if (data.spellSlots) {
+    return { enabled: true, levels: Object.entries(data.spellSlots).map(([level, max]) => ({ level: Number(level), max, current: Number(state.spellSlotsCurrent?.[level] ?? max) })) };
+  }
   const enabled = data.classFeatures.some((feature) => feature.id === "arcane-dabbler");
   if (!enabled) {
     return { enabled: false, levels: [] };
@@ -340,7 +360,14 @@ function applyActiveEffects(derived, presets, activeEffectIds) {
 }
 
 function applyModifier(derived, target, formula) {
+  if (target === "save.all") {
+    for (const ability of ABILITY_ORDER) derived.saves[ability] = evaluateFormula(formula, derived.saves[ability], buildFormulaContext(derived));
+    return;
+  }
   const targetMap = {
+    "spell.saveDC": () => { derived.spell.saveDC = evaluateFormula(formula, derived.spell.saveDC, buildFormulaContext(derived)); },
+    "spell.attackBonus": () => { derived.spell.attackBonus = evaluateFormula(formula, derived.spell.attackBonus, buildFormulaContext(derived)); },
+    "speed.fly": () => { derived.speed.fly = evaluateFormula(formula, derived.speed.fly ?? 0, buildFormulaContext(derived)); },
     initiative: () => {
       derived.initiative = evaluateFormula(formula, derived.initiative, buildFormulaContext(derived));
     },
@@ -382,8 +409,9 @@ function buildActionLibrary(data) {
       kind: "feature",
       name: feature.name,
       type: normalizeActionType(feature.kind),
-      source: "Умение класса",
+      source: feature.source ?? "Умение класса",
       cost: feature.cost,
+      resourceId: feature.resourceId,
       summary: feature.summary,
       duration: feature.duration,
       autoEffectPresetId: resolveActionEffectPresetId(data, feature.id)
@@ -391,12 +419,13 @@ function buildActionLibrary(data) {
   }
 
   for (const spell of data.spells) {
+    if (spell.prepared === false) continue;
     actions.push({
       id: spell.id,
       kind: "spell",
       name: spell.name,
       type: normalizeActionType(spell.castingTime),
-      source: `Заклинание ${spell.level} уровня`,
+      source: spell.level === 0 ? "Заговор" : `Заклинание ${spell.level} уровня`,
       spellLevel: spell.level,
       range: spell.range,
       duration: spell.duration,
@@ -454,10 +483,10 @@ function buildActionLibrary(data) {
     name: "Долгий отдых",
     type: "special",
     source: "Отдых",
-    summary: "8 часов отдыха. Восстанавливает хиты, пси, Lucky и Psionic Mastery; добавляет до половины костей хитов, сбрасывает психофокус и убирает созданные ячейки арканиста."
+    summary: isWizard(data) ? "4 часа неподвижного покоя Отрёкшегося. Восстанавливает хиты, все кости хитов, ячейки и ресурсы долгого отдыха. Не чаще одного раза за 24 часа." : "8 часов отдыха. Восстанавливает хиты, пси, Lucky и Psionic Mastery; добавляет до половины костей хитов, сбрасывает психофокус и убирает созданные ячейки арканиста."
   });
 
-  actions.push({
+  if (!isWizard(data)) actions.push({
     id: "potion-of-superior-healing",
     kind: "item",
     name: "Зелье превосходного лечения",
@@ -466,7 +495,7 @@ function buildActionLibrary(data) {
     summary: "8d4 + 8 хитов; расходует зелье."
   });
 
-  actions.push({
+  if (!isWizard(data)) actions.push({
     id: "wish-luck-blade",
     kind: "item",
     name: "Wish (Клинок удачи)",
@@ -479,6 +508,8 @@ function buildActionLibrary(data) {
 }
 
 function resolveActionEffectPresetId(data, actionId) {
+  const feature = data.classFeatures.find((entry) => entry.id === actionId);
+  if (feature?.effectPresetId) return feature.effectPresetId;
   if (data.effectPresets.some((effect) => effect.id === actionId)) {
     return actionId;
   }
@@ -504,6 +535,12 @@ function formatModifier(value) {
 function renderHero(derived) {
   document.title = derived.data.identity.name;
   document.querySelector("#hero-name").textContent = derived.data.identity.name;
+  document.querySelector(".hero-identity .eyebrow").textContent = isWizard(derived.data) ? "D&D 2024 · Warcraft" : "UA Mystic 2017";
+  const portrait = document.querySelector("#hero-portrait");
+  portrait.hidden = !derived.data.identity.portrait;
+  if (derived.data.identity.portrait) { portrait.src = derived.data.identity.portrait; portrait.alt = `Портрет: ${derived.data.identity.name}`; }
+  document.querySelector("#disciplines-list").closest("details").hidden = !derived.data.disciplines.length;
+  document.querySelector("#talents-list").closest("details").hidden = !derived.data.talents.length;
   document.querySelector("#hero-subtitle").textContent =
     `${derived.data.identity.className} ${derived.data.identity.level} · ${derived.data.identity.subclassName}`;
 
@@ -512,14 +549,15 @@ function renderHero(derived) {
     { label: "XP", value: derived.data.identity.xp.toLocaleString("ru-RU"), accent: "strong", tooltip: breakdowns.xp },
     { label: "PB", value: formatModifier(derived.proficiencyBonus), accent: "strong", tooltip: breakdowns.proficiency },
     { label: "КС", value: `${derived.spell.saveDC}`, icon: "sigil", tooltip: breakdowns.saveDC },
-    { label: "Пси-атака", value: formatModifier(derived.spell.attackBonus), icon: "spark", tooltip: breakdowns.attack },
+    { label: isWizard(derived.data) ? "Атака заклинанием" : "Пси-атака", value: formatModifier(derived.spell.attackBonus), icon: "spark", tooltip: breakdowns.attack },
     { label: "КД", value: `${derived.armorClass}`, icon: "shield", tooltip: breakdowns.armorClass },
     { label: "Инициатива", value: formatModifier(derived.initiative), icon: "arrow", tooltip: breakdowns.initiative },
     { label: "Скорость", value: `${derived.speed.walk} фт.`, icon: "stride", tooltip: breakdowns.speed },
-    { label: "Пси-лимит", value: `${derived.progression.psiLimit}`, icon: "psi", tooltip: breakdowns.psiLimit },
+    !isWizard(derived.data) && { label: "Пси-лимит", value: `${derived.progression.psiLimit}`, icon: "psi", tooltip: breakdowns.psiLimit },
     { label: "Пассивное восприятие", value: `${derived.passivePerception}`, icon: "eye", tooltip: breakdowns.passivePerception },
-    { label: "Телепатия", value: "120 фт.", icon: "wave", tooltip: breakdowns.telepathy }
-  ];
+    !isWizard(derived.data) && { label: "Телепатия", value: "120 фт.", icon: "wave", tooltip: breakdowns.telepathy },
+    derived.speed.fly && { label: "Полёт", value: `${derived.speed.fly} фт.`, icon: "stride", tooltip: "Активный эффект полёта." }
+  ].filter(Boolean);
 
   document.querySelector("#hero-tags").innerHTML = tags
     .map((tag) => `
@@ -553,11 +591,13 @@ function buildHeroStatBreakdowns(derived) {
       `Основа 8`,
       `${psionicAbility.label} ${formatModifier(psionicAbility.mod)}`,
       `бонус мастерства ${formatModifier(derived.proficiencyBonus)}`,
+      `предметы/эффекты ${formatModifier(derived.spell.saveDC - 8 - derived.proficiencyBonus - psionicAbility.mod)}`,
       `= ${derived.spell.saveDC}`
     ].join("\n"),
     attack: [
       `${psionicAbility.label} ${formatModifier(psionicAbility.mod)}`,
       `бонус мастерства ${formatModifier(derived.proficiencyBonus)}`,
+      `предметы/эффекты ${formatModifier(derived.spell.attackBonus - derived.proficiencyBonus - psionicAbility.mod)}`,
       `= ${formatModifier(derived.spell.attackBonus)}`
     ].join("\n"),
     armorClass: buildArmorClassBreakdown(derived),
@@ -787,7 +827,7 @@ function renderTalents(derived) {
 function renderSpells(derived) {
   document.querySelector("#spells-list").innerHTML = derived.data.spells.map((spell) => `
     <article class="stack-card">
-      <strong>${spell.name}</strong>
+      <strong>${spell.name}${spell.prepared === false ? " · в книге" : isWizard(derived.data) && spell.level > 0 ? " · подготовлено" : ""}</strong>
       <p>${spell.summary}</p>
       <div class="detail-row"><span>${spell.level} ур.</span><span>${spell.range}</span></div>
       <div class="detail-row"><span>${humanActionType(spell.castingTime)}</span><span>${spell.duration}</span></div>
@@ -799,7 +839,7 @@ function renderFeatures(derived) {
   const features = derived.data.classFeatures.map((feature) => ({
     name: feature.name,
     summary: feature.summary,
-    source: "Класс"
+    source: feature.source ?? "Класс"
   }));
 
   document.querySelector("#features-list").innerHTML = features.map((entry) => `
@@ -868,6 +908,7 @@ function renderCurrency(derived) {
 }
 
 function renderFocusControls(derived) {
+  document.querySelector("#focus-select").closest(".state-block").hidden = !derived.data.disciplines.length;
   const select = document.querySelector("#focus-select");
   const options = [
     `<option value="">Без психофокуса</option>`,
@@ -914,6 +955,13 @@ function renderConditions(derived) {
 }
 
 function renderState(derived) {
+  for (const selector of ["#psi-input", "#lucky-input", "#mastery-input"]) document.querySelector(selector).closest("label").hidden = isWizard(derived.data);
+  const resources = document.querySelector("#custom-resources");
+  resources.innerHTML = (derived.data.resources ?? []).map((resource) => `<label>${resource.name}<input type="number" min="0" max="${resource.max}" value="${derived.state.resourcesCurrent?.[resource.id] ?? resource.max}" data-resource="${resource.id}" /></label>`).join("");
+  resources.querySelectorAll("input").forEach((input) => input.addEventListener("change", () => {
+    runtimeState.resourcesCurrent[input.dataset.resource] = Math.max(0, Math.min(Number(input.max), Number(input.value) || 0));
+    persistAndRender();
+  }));
   const effectiveMaxHp = derived.hpMax + derived.state.maxHpAdjustment;
   document.querySelector("#hp-summary").textContent = `${Math.max(0, derived.state.hpCurrent)} / ${effectiveMaxHp} HP`;
   const tempHpSummary = document.querySelector("#temp-hp-summary");
@@ -977,7 +1025,7 @@ function renderSpellSlotsControls(derived) {
     <div class="spell-slot-row">
       <div class="spell-slot-main">
         <strong>${slot.level} ур.</strong>
-        <span>${slot.cost} пси · еще ${slot.creatable}</span>
+        <span>${isWizard(derived.data) ? `из ${slot.max}` : `${slot.cost} пси · еще ${slot.creatable}`}</span>
       </div>
       <span class="spell-slot-count">${slot.current}</span>
       <div class="spell-slot-buttons">
@@ -986,9 +1034,9 @@ function renderSpellSlotsControls(derived) {
           class="slot-button"
           onclick="window.__createSpellSlot?.(${slot.level})"
           data-create-slot="${slot.level}"
-          title="Создать ячейку ${slot.level} уровня за ${slot.cost} пси"
-          aria-label="Создать ячейку ${slot.level} уровня за ${slot.cost} пси"
-          ${slot.creatable < 1 ? "disabled" : ""}
+          title="${isWizard(derived.data) ? "Восстановить ячейку" : `Создать ячейку за ${slot.cost} пси`}"
+          aria-label="Восстановить ячейку ${slot.level} уровня"
+          ${(isWizard(derived.data) ? slot.current >= slot.max : slot.creatable < 1) ? "disabled" : ""}
         >+</button>
         <button
           type="button"
@@ -1181,6 +1229,11 @@ function applyHitChange(delta) {
 }
 
 function createSpellSlot(level) {
+  if (characterData.spellSlots) {
+    runtimeState.spellSlotsCurrent[level] = Math.min(characterData.spellSlots[level] ?? 0, (runtimeState.spellSlotsCurrent[level] ?? 0) + 1);
+    persistAndRender();
+    return;
+  }
   const cost = ARCANE_DABBLER_SLOT_COSTS[level];
   if (!cost || runtimeState.psiPointsCurrent < cost) return;
 
@@ -1210,7 +1263,8 @@ function applyAction(actionId) {
     return;
   }
 
-  const blockingReason = getActionBlockingReason(action);
+  const spellLevel = selectedSpellSlot(action);
+  const blockingReason = getActionBlockingReason(action, spellLevel);
   if (blockingReason) {
     modalFeedbackText = blockingReason;
     renderModalFeedback();
@@ -1218,11 +1272,12 @@ function applyAction(actionId) {
   }
 
   if (action.spellLevel) {
-    runtimeState.spellSlotsCurrent[action.spellLevel] = Math.max(
+    runtimeState.spellSlotsCurrent[spellLevel] = Math.max(
       0,
-      Number(runtimeState.spellSlotsCurrent[action.spellLevel] ?? 0) - 1
+      Number(runtimeState.spellSlotsCurrent[spellLevel] ?? 0) - 1
     );
   }
+  if (action.resourceId) runtimeState.resourcesCurrent[action.resourceId] -= 1;
 
   const fixedPsiCost = parseFixedPsiCost(action.cost);
   if (fixedPsiCost) {
@@ -1249,17 +1304,25 @@ function applyAction(actionId) {
   closeActionsModal();
 }
 
-function getActionBlockingReason(action) {
+function selectedSpellSlot(action) {
+  if (!action.spellLevel || !characterData.spellSlots) return action.spellLevel;
+  return Number(document.querySelector(`#slot-${action.id}`)?.value || Object.keys(characterData.spellSlots).find((level) => Number(level) >= action.spellLevel && runtimeState.spellSlotsCurrent[level] > 0) || action.spellLevel);
+}
+
+function getActionBlockingReason(action, spellLevel = selectedSpellSlot(action)) {
   if (action.kind === "rest") {
     return "";
   }
 
   if (action.spellLevel) {
-    const currentSlots = Number(runtimeState.spellSlotsCurrent[action.spellLevel] ?? 0);
+    const currentSlots = Number(runtimeState.spellSlotsCurrent[spellLevel] ?? 0);
+    if (spellLevel < action.spellLevel) return "Ячейка ниже круга заклинания.";
     if (currentSlots < 1) {
-      return `Нет доступной ячейки ${action.spellLevel} уровня. Сначала создай её в блоке ресурсов.`;
+      return `Нет доступной ячейки ${spellLevel} уровня.`;
     }
   }
+  if (action.resourceId) return runtimeState.resourcesCurrent[action.resourceId] > 0 ? "" : "Этот ресурс израсходован.";
+  if (isWizard(characterData) && action.kind === "spell" && action.spellLevel === 0) return "";
 
   if (hasVariablePsiCost(action.cost)) {
     return "Для этого действия нужно вручную выбрать, сколько пси-очков потратить.";
@@ -1332,13 +1395,13 @@ function applyShortRest(derived) {
 
 function applyLongRest(derived) {
   const effectiveMaxHp = derived.hpMax + runtimeState.maxHpAdjustment;
-  const recoveredHitDice = Math.max(1, Math.floor(derived.data.identity.level / 2));
+  const recoveredHitDice = isWizard(characterData) ? derived.data.identity.level : Math.max(1, Math.floor(derived.data.identity.level / 2));
 
   runtimeState.hpCurrent = Math.max(0, effectiveMaxHp);
   runtimeState.tempHp = 0;
   runtimeState.psiPointsCurrent = derived.progression.psiPoints;
   runtimeState.spellSlotsCurrent = Object.fromEntries(
-    Object.keys(characterData.stateDefaults.spellSlotsCurrent).map((level) => [level, 0])
+    Object.keys(characterData.stateDefaults.spellSlotsCurrent).map((level) => [level, characterData.spellSlots?.[level] ?? 0])
   );
   runtimeState.hitDiceCurrent = Math.min(
     derived.data.identity.level,
@@ -1350,6 +1413,7 @@ function applyLongRest(derived) {
   runtimeState.concentration.name = "";
   runtimeState.psionicFocusId = null;
   runtimeState.activeEffectIds = [];
+  for (const resource of characterData.resources ?? []) if (resource.longRest) runtimeState.resourcesCurrent[resource.id] = resource.resetValue ?? resource.max;
 }
 
 function concentrationExpiresOnShortRest(derived) {
@@ -1471,11 +1535,13 @@ function renderModalSearchResults() {
 
   document.querySelector("#modal-actions-list").innerHTML = filteredActions.length
     ? filteredActions.map((action) => `
-        <article class="modal-card modal-action-card" data-apply-action-id="${action.id}">
+        <article class="modal-card modal-action-card" ${isWizard(characterData) ? "" : `data-apply-action-id="${action.id}"`}>
           <strong>${action.name}</strong>
           <p>${action.summary}</p>
           <div class="detail-row"><span>${action.source}</span><span>${action.cost ?? "без стоимости"}</span></div>
           <div class="detail-row"><span>${action.range ?? "—"}</span><span>${action.duration ?? "—"}</span></div>
+          ${isWizard(characterData) && action.spellLevel ? `<label>Ячейка <select class="spell-slot-picker" id="slot-${action.id}" aria-label="Ячейка для ${action.name}">${Object.entries(characterData.spellSlots).filter(([level]) => Number(level) >= action.spellLevel && runtimeState.spellSlotsCurrent[level] > 0).map(([level]) => `<option value="${level}">${level} круг (${runtimeState.spellSlotsCurrent[level]})</option>`).join("")}</select></label>` : ""}
+          ${isWizard(characterData) ? `<button type="button" class="small-button" data-apply-action-id="${action.id}">Применить ${action.name}</button>` : ""}
         </article>
       `).join("")
     : `

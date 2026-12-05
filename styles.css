@@ -23,6 +23,11 @@
   --body-font: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
 }
 
+[hidden] { display: none !important; }
+.hero-portrait { width: 112px; height: 112px; object-fit: cover; border-radius: 12px; }
+#character-select { max-width: 240px; padding: 6px; }
+.spell-slot-picker { max-width: 150px; margin: 6px 0; }
+
 * {
   box-sizing: border-box;
 }
