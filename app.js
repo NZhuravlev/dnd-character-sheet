@@ -1,6 +1,6 @@
 const CHARACTERS = {
   "student-prizmari": { name: "Скив · Mystic 15", file: "character.json" },
-  "nik": { name: "Ник · Wizard 16", file: "nik.json" }
+  "nik": { name: "Ник Рэйвенкрафт · Wizard 16", file: "nik.json" }
 };
 const requestedCharacter = new URLSearchParams(window.location.search).get("character");
 const CHARACTER_ID = Object.hasOwn(CHARACTERS, requestedCharacter) ? requestedCharacter : "student-prizmari";
