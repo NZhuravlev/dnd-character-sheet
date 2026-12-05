@@ -71,6 +71,20 @@ test('wizard and mystic combat state cannot overwrite one another', () => {
   assert.equal(sheet('nik', storage).load(nik).hpCurrent, 90);
 });
 
+test('Nik refreshes obsolete gold and permission notes while preserving player edits and combat state', () => {
+  assert.equal(nik.currency.gp, 5000 + 4 * 250 + 5 + 8);
+  const notes = 'Моя заметка. Допуск Tasha’s согласовать с DM. Деньги: 5000 + 1d10 × 250 GP, плюс 13 GP; бросок и закупки компонентов пока не определены. Оставить проход свободным.';
+  const storage = new Map([['nik-combat-state-v1', JSON.stringify({ notes, hpCurrent: 71, spellSlotsCurrent: { 8: 0 } })]]);
+  const state = sheet('nik', storage).load(nik);
+  assert.equal(state.notes, 'Моя заметка. Деньги: 6013 зм до закупки компонентов. Оставить проход свободным.');
+  assert.equal(state.hpCurrent, 71);
+  assert.equal(state.spellSlotsCurrent[8], 0);
+  storage.set('nik-combat-state-v1', JSON.stringify({ notes: 'Своя заметка без шаблона.' }));
+  assert.equal(sheet('nik', storage).load(nik).notes, 'Своя заметка без шаблона.');
+  storage.set('student-prizmari-combat-state-v1', JSON.stringify({ notes }));
+  assert.equal(sheet('', storage).load(mystic).notes, notes);
+});
+
 test('only prepared spells enter actions; all 44 book spells and 7 cantrips survive', () => {
   const d = sheet('nik').derive(nik, nik.stateDefaults);
   assert.equal(nik.spells.length, 52);

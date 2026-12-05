@@ -110,7 +110,7 @@ async function main() {
 }
 
 async function loadCharacter() {
-  const response = await fetch(CHARACTER_URL);
+  const response = await fetch(CHARACTER_URL, { cache: "no-cache" });
   if (response.ok) {
     return response.json();
   }
@@ -128,6 +128,15 @@ function loadState(data) {
 
   try {
     const parsed = JSON.parse(saved);
+    if (data.identity.id === "nik" && typeof parsed.notes === "string") {
+      // Refresh obsolete seeded text without replacing the player's own notes or combat state.
+      parsed.notes = parsed.notes
+        .replace("Допуск Tasha’s согласовать с DM. ", "")
+        .replace(
+          "Деньги: 5000 + 1d10 × 250 GP, плюс 13 GP; бросок и закупки компонентов пока не определены.",
+          `Деньги: ${data.currency.gp} зм до закупки компонентов.`
+        );
+    }
     return {
       ...defaults,
       ...parsed,
