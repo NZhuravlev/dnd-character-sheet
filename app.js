@@ -546,8 +546,16 @@ function renderHero(derived) {
   document.querySelector("#hero-name").textContent = derived.data.identity.name;
   document.querySelector(".hero-identity .eyebrow").textContent = isWizard(derived.data) ? "D&D 2024 · Warcraft" : "UA Mystic 2017";
   const portrait = document.querySelector("#hero-portrait");
+  const portraitLink = document.querySelector("#hero-portrait-link");
   portrait.hidden = !derived.data.identity.portrait;
-  if (derived.data.identity.portrait) { portrait.src = derived.data.identity.portrait; portrait.alt = `Портрет: ${derived.data.identity.name}`; }
+  portraitLink.hidden = portrait.hidden;
+  if (derived.data.identity.portrait) {
+    portrait.src = derived.data.identity.portrait;
+    portrait.alt = `Портрет: ${derived.data.identity.name}`;
+    portraitLink.href = derived.data.identity.portrait;
+    portraitLink.title = "Открыть портрет в полном размере (в новой вкладке)";
+    portraitLink.setAttribute("aria-label", `Открыть портрет: ${derived.data.identity.name} (в новой вкладке)`);
+  }
   document.querySelector("#disciplines-list").closest("details").hidden = !derived.data.disciplines.length;
   document.querySelector("#talents-list").closest("details").hidden = !derived.data.talents.length;
   document.querySelector("#hero-subtitle").textContent =

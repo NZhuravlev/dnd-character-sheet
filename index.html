@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Скив</title>
-    <link rel="stylesheet" href="./styles.css?v=20261205-nik" />
+    <link rel="stylesheet" href="./styles.css?v=20261205-portrait" />
   </head>
   <body>
     <div class="page-shell">
@@ -12,7 +12,9 @@
         <div class="hero-identity">
           <label for="character-select">Персонаж</label>
           <select id="character-select" aria-label="Персонаж"></select>
-          <img id="hero-portrait" class="hero-portrait" alt="" hidden />
+          <a id="hero-portrait-link" class="hero-portrait-link" target="_blank" rel="noopener" hidden>
+            <img id="hero-portrait" class="hero-portrait" alt="" hidden />
+          </a>
           <p class="eyebrow">UA Mystic 2017</p>
           <h1 id="hero-name">Загрузка...</h1>
           <p id="hero-subtitle" class="hero-subtitle"></p>
@@ -188,6 +190,6 @@
       </section>
     </div>
 
-    <script src="./app.js?v=20261205-nik-gold"></script>
+    <script src="./app.js?v=20261205-portrait"></script>
   </body>
 </html>

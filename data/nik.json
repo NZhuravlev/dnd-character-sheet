@@ -13,7 +13,7 @@
     "xp": 195000,
     "background": "Sage",
     "species": "Forsaken",
-    "portrait": "./assets/nik.png"
+    "portrait": "./assets/nik.png?v=forsaken"
   },
   "abilities": {
     "str": 8,

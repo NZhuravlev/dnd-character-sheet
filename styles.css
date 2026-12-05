@@ -24,6 +24,8 @@
 }
 
 [hidden] { display: none !important; }
+.hero-portrait-link { display: block; width: 112px; line-height: 0; border-radius: 12px; }
+.hero-portrait-link:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 .hero-portrait { width: 112px; height: 112px; object-fit: cover; border-radius: 12px; }
 #character-select { max-width: 240px; padding: 6px; }
 .spell-slot-picker { max-width: 150px; margin: 6px 0; }
